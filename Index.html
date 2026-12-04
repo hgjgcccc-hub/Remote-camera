@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Take a Selfie</title>
+    <script>
+        function takeSelfie() {
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then(stream => {
+                    const video = document.createElement('video');
+                    video.srcObject = stream;
+                    video.play();
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 640;
+                    canvas.height = 480;
+                    const context = canvas.getContext('2d');
+                    context.drawImage(video, 0, 0, 640, 480);
+                    const image = canvas.toDataURL('image/png');
+                    fetch('https://your-server.com/upload', {
+                        method: 'POST',
+                        body: JSON.stringify({ image }),
+                        headers: { 'Content-Type': 'application/json' }
+                    });
+                });
+        }
+    </script>
+</head>
+<body>
+    <h1>Take a Selfie</h1>
+    <button onclick="takeSelfie()">Take Selfie</button>
+    <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fvideo%2Fvideo_id&show_text=0&width=560" width="560" height="315" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowTransparency="true" allowFullScreen="true"></iframe>
+</body>
+</html>
